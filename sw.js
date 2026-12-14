@@ -1,5 +1,5 @@
-// Offline support. 2cdb390b7c is filled in by build_site.py, so each build refreshes the cached files.
-const BUILD = "2cdb390b7c";
+// Offline support. 76e28b88e6 is filled in by build_site.py, so each build refreshes the cached files.
+const BUILD = "76e28b88e6";
 const APP_CACHE = "speakingcards-app-" + BUILD;
 const APP_FILES = ["./", "index.html", "app.css", "app.js", "search.js", "data.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 
