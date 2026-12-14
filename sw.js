@@ -1,5 +1,5 @@
-// Offline support. cb274668c5 is filled in by build_site.py, so each build refreshes the cached files.
-const BUILD = "cb274668c5";
+// Offline support. 2cdb390b7c is filled in by build_site.py, so each build refreshes the cached files.
+const BUILD = "2cdb390b7c";
 const APP_CACHE = "speakingcards-app-" + BUILD;
 const APP_FILES = ["./", "index.html", "app.css", "app.js", "search.js", "data.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 
@@ -17,5 +17,6 @@ self.addEventListener("activate", (ev) => {
 self.addEventListener("fetch", (ev) => {
   const url = new URL(ev.request.url);
   if (ev.request.method !== "GET" || url.origin !== location.origin) return;
-  ev.respondWith(caches.match(ev.request, { ignoreSearch: true }).then((hit) => hit || fetch(ev.request)));
+  // Only this site's own cache: other pages on joyfulsteps.github.io keep their own (sometimes older) copies of shared files.
+  ev.respondWith(caches.open(APP_CACHE).then((c) => c.match(ev.request, { ignoreSearch: true })).then((hit) => hit || fetch(ev.request)));
 });
